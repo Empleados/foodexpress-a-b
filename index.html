@@ -1,4 +1,49 @@
-<!DOCTYPE html>
+.category.version-b {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .category.version-b .category-icon {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .category.version-b.active .category-icon {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+            color: #000;
+        }
+
+        .restaurant-card.version-b {
+            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .restaurant-card.version-b .restaurant-info {
+            color: white;
+        }
+
+        .restaurant-card.version-b .restaurant-details {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .section-title.version-b {
+            color: #4ECDC4;
+            text-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+        }        .search-bar.version-b {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar.version-b input {
+            color: white;
+        }
+
+        .search-bar.version-b input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -16,6 +61,13 @@
             font-family: 'Arial', sans-serif;
             background: #f8f9fa;
             color: #333;
+            transition: all 0.3s ease;
+        }
+
+        body.version-b {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #ffffff;
         }
 
         .container {
@@ -32,6 +84,31 @@
             padding: 20px;
             text-align: center;
             position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .header.version-b {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .header.version-b:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff6b6b22, #4ecdc422);
+            border-radius: 0 0 30px 30px;
+            z-index: 1;
+        }
+
+        .header.version-b * {
+            position: relative;
+            z-index: 2;
         }
 
         .location {
@@ -190,6 +267,38 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .food-item.version-b {
+            background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+            border-radius: 20px;
+            box-shadow: 
+                0 8px 32px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .food-item.version-b:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.4),
+                0 0 20px rgba(78, 205, 196, 0.3);
+        }
+
+        .food-item.version-b .food-name {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .food-item.version-b .food-description {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .food-item.version-b .food-price {
+            color: #4ECDC4;
+            text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
         }
 
         .food-image {
@@ -246,24 +355,53 @@
             transform: translateY(-1px);
         }
 
-        /* VERSION B - Botón Verde con Texto Diferente */
+        /* VERSION B - Botón Neón Futurista */
         .add-button-b {
-            background: #2ECC71;
-            color: white;
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            color: #000000;
             border: none;
-            padding: 10px 18px;
-            border-radius: 20px;
+            padding: 12px 24px;
+            border-radius: 25px;
             font-size: 13px;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 6px rgba(46, 204, 113, 0.3);
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 4px 15px rgba(78, 205, 196, 0.4),
+                0 0 20px rgba(78, 205, 196, 0.2);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-button-b:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .add-button-b:hover:before {
+            left: 100%;
         }
 
         .add-button-b:hover {
-            background: #27AE60;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(46, 204, 113, 0.4);
+            background: linear-gradient(135deg, #44A08D, #4ECDC4);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 8px 25px rgba(78, 205, 196, 0.6),
+                0 0 30px rgba(78, 205, 196, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+            text-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        .add-button-b:active {
+            transform: translateY(-1px) scale(1.02);
         }
 
         .bottom-nav {
@@ -505,23 +643,51 @@
             const buttons = document.querySelectorAll('[id^="button"]');
             const versionText = document.getElementById('versionText');
             const currentVersionText = document.getElementById('currentVersion');
+            const header = document.querySelector('.header');
+            const body = document.body;
+            const foodItems = document.querySelectorAll('.food-item');
+            const categories = document.querySelectorAll('.category');
+            const restaurantCards = document.querySelectorAll('.restaurant-card');
+            const sectionTitles = document.querySelectorAll('.section-title');
+            const searchBar = document.querySelector('.search-bar');
             
             if (currentVersion === 'A') {
                 currentVersion = 'B';
                 versionText.textContent = 'Ver Versión A';
-                currentVersionText.innerHTML = 'B (Variante)';
+                currentVersionText.innerHTML = 'B (Modo Oscuro)';
+                
+                // Aplicar tema oscuro
+                body.classList.add('version-b');
+                header.classList.add('version-b');
+                searchBar.classList.add('version-b');
+                foodItems.forEach(item => item.classList.add('version-b'));
+                categories.forEach(cat => cat.classList.add('version-b'));
+                restaurantCards.forEach(card => card.classList.add('version-b'));
+                sectionTitles.forEach(title => title.classList.add('version-b'));
                 
                 buttons.forEach(button => {
                     button.className = 'add-button-b';
-                    button.textContent = '+ Agregar al Carrito';
+                    button.innerHTML = '⚡ COMPRAR AHORA';
                 });
                 
-                document.querySelector('.version-info').style.background = '#f0fff0';
-                document.querySelector('.version-info').style.borderLeftColor = '#2ECC71';
+                document.querySelector('.version-info').style.background = 'linear-gradient(135deg, #1a1a1a, #2d2d2d)';
+                document.querySelector('.version-info').style.borderLeftColor = '#4ECDC4';
+                document.querySelector('.version-info').style.borderRadius = '15px';
+                document.querySelector('.version-info').style.color = 'white';
+                document.querySelector('.version-info').style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
             } else {
                 currentVersion = 'A';
                 versionText.textContent = 'Ver Versión B';
                 currentVersionText.innerHTML = 'A (Control)';
+                
+                // Revertir al tema claro
+                body.classList.remove('version-b');
+                header.classList.remove('version-b');
+                searchBar.classList.remove('version-b');
+                foodItems.forEach(item => item.classList.remove('version-b'));
+                categories.forEach(cat => cat.classList.remove('version-b'));
+                restaurantCards.forEach(card => card.classList.remove('version-b'));
+                sectionTitles.forEach(title => title.classList.remove('version-b'));
                 
                 buttons.forEach(button => {
                     button.className = 'add-button-a';
@@ -530,6 +696,9 @@
                 
                 document.querySelector('.version-info').style.background = '#f0f8ff';
                 document.querySelector('.version-info').style.borderLeftColor = '#FF6B6B';
+                document.querySelector('.version-info').style.borderRadius = '4px';
+                document.querySelector('.version-info').style.color = '#333';
+                document.querySelector('.version-info').style.boxShadow = 'none';
             }
             
             totalViews++;
