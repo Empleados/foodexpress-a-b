@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - A/B Testing</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .location i {
+            margin-right: 5px;
+        }
+
+        .search-bar {
+            background: rgba(255,255,255,0.9);
+            border-radius: 25px;
+            padding: 12px 20px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            border: none;
+            background: none;
+            flex: 1;
+            outline: none;
+            color: #333;
+        }
+
+        .search-bar i {
+            color: #666;
+            margin-right: 10px;
+        }
+
+        .version-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .version-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 20px;
+            gap: 15px;
+        }
+
+        .category {
+            min-width: 80px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .category.active .category-icon {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        .category span {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .featured {
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+        }
+
+        .restaurant-info {
+            padding: 15px;
+        }
+
+        .restaurant-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .restaurant-details {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .restaurant-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+        }
+
+        .rating-stars {
+            color: #FFD700;
+        }
+
+        .food-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .food-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .food-details {
+            flex: 1;
+        }
+
+        .food-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .food-description {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .food-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #FF6B6B;
+            margin-bottom: 10px;
+        }
+
+        /* VERSION A - Botón Rojo Tradicional */
+        .add-button-a {
+            background: #FF4757;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .add-button-a:hover {
+            background: #FF3838;
+            transform: translateY(-1px);
+        }
+
+        /* VERSION B - Botón Verde con Texto Diferente */
+        .add-button-b {
+            background: #2ECC71;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 6px rgba(46, 204, 113, 0.3);
+        }
+
+        .add-button-b:hover {
+            background: #27AE60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(46, 204, 113, 0.4);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #FF6B6B;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .nav-item span {
+            font-size: 10px;
+        }
+
+        .metrics-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 15px;
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .metrics-panel.show {
+            transform: translateY(0);
+        }
+
+        .metrics-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .version-info {
+            margin: 20px;
+            padding: 15px;
+            background: #f0f8ff;
+            border-left: 4px solid #FF6B6B;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .current-version {
+            font-weight: bold;
+            color: #FF6B6B;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="version-toggle" onclick="toggleVersion()">
+                <span id="versionText">Ver Versión B</span>
+            </button>
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>San Salvador, El Salvador</span>
+            </div>
+            <h1>FoodExpress</h1>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="¿Qué quieres comer hoy?">
+            </div>
+        </div>
+
+        <div class="version-info">
+            <div class="current-version">VERSIÓN ACTUAL: <span id="currentVersion">A (Control)</span></div>
+            <div>Elemento a probar: Botón "Agregar al carrito"</div>
+        </div>
+
+        <div class="categories">
+            <div class="category active">
+                <div class="category-icon">🍕</div>
+                <span>Pizza</span>
+            </div>
+            <div class="category">
+                <div class="category-icon">🍔</div>
+                <span>Burgers</span>
+            </div>
+            <div class="category">
+                <div class="category-icon">🍜</div>
+                <span>Asiática</span>
+            </div>
+            <div class="category">
+                <div class="category-icon">🌮</div>
+                <span>Mexicana</span>
+            </div>
+            <div class="category">
+                <div class="category-icon">🍰</div>
+                <span>Postres</span>
+            </div>
+        </div>
+
+        <div class="featured">
+            <h2 class="section-title">Restaurantes Populares</h2>
+            
+            <div class="restaurant-card">
+                <div class="restaurant-image">🍕</div>
+                <div class="restaurant-info">
+                    <div class="restaurant-name">Pizza Palace</div>
+                    <div class="restaurant-details">Italiana • 25-35 min • Envío gratis</div>
+                    <div class="restaurant-rating">
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span>4.8 (250+ reseñas)</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Platillos Recomendados</h2>
+            
+            <div class="food-item">
+                <div class="food-image">🍕</div>
+                <div class="food-details">
+                    <div class="food-name">Pizza Margherita</div>
+                    <div class="food-description">Tomate, mozzarella fresca, albahaca</div>
+                    <div class="food-price">$12.99</div>
+                    <button class="add-button-a" id="button1" onclick="trackClick('Pizza Margherita')">
+                        AGREGAR
+                    </button>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <div class="food-image">🍔</div>
+                <div class="food-details">
+                    <div class="food-name">Burger Clásica</div>
+                    <div class="food-description">Carne, lechuga, tomate, queso</div>
+                    <div class="food-price">$8.50</div>
+                    <button class="add-button-a" id="button2" onclick="trackClick('Burger Clásica')">
+                        AGREGAR
+                    </button>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <div class="food-image">🍜</div>
+                <div class="food-details">
+                    <div class="food-name">Ramen Especial</div>
+                    <div class="food-description">Caldo de cerdo, huevo, vegetales</div>
+                    <div class="food-price">$11.25</div>
+                    <button class="add-button-a" id="button3" onclick="trackClick('Ramen Especial')">
+                        AGREGAR
+                    </button>
+                </div>
+            </div>
+
+            <div class="food-item">
+                <div class="food-image">🌮</div>
+                <div class="food-details">
+                    <div class="food-name">Tacos al Pastor</div>
+                    <div class="food-description">3 tacos con piña, cebolla, cilantro</div>
+                    <div class="food-price">$7.99</div>
+                    <button class="add-button-a" id="button4" onclick="trackClick('Tacos al Pastor')">
+                        AGREGAR
+                    </button>
+                </div>
+            </div>
+
+            <div style="height: 80px;"></div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-search"></i>
+                <span>Buscar</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Carrito</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </div>
+        </div>
+
+        <div class="metrics-panel" id="metricsPanel">
+            <button class="metrics-close" onclick="closeMetrics()">×</button>
+            <h3>📊 Métricas de Prueba A/B</h3>
+            <div id="metricsContent">
+                <p><strong>Versión A (Control):</strong></p>
+                <p>• Clicks en botón: <span id="clicksA">0</span></p>
+                <p>• Tasa de conversión: <span id="conversionA">0%</span></p>
+                <br>
+                <p><strong>Versión B (Variante):</strong></p>
+                <p>• Clicks en botón: <span id="clicksB">0</span></p>
+                <p>• Tasa de conversión: <span id="conversionB">0%</span></p>
+                <br>
+                <p>📈 <strong>Hipótesis:</strong> El botón verde (Versión B) tendrá mayor tasa de click porque genera más sensación de "añadir" positivamente al carrito.</p>
+            </div>
+            <button onclick="showMetrics()" style="margin-top: 15px; padding: 8px 16px; background: #FF6B6B; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                Ver Métricas Detalladas
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentVersion = 'A';
+        let clicksA = 0;
+        let clicksB = 0;
+        let totalViews = 0;
+
+        function toggleVersion() {
+            const buttons = document.querySelectorAll('[id^="button"]');
+            const versionText = document.getElementById('versionText');
+            const currentVersionText = document.getElementById('currentVersion');
+            
+            if (currentVersion === 'A') {
+                currentVersion = 'B';
+                versionText.textContent = 'Ver Versión A';
+                currentVersionText.innerHTML = 'B (Variante)';
+                
+                buttons.forEach(button => {
+                    button.className = 'add-button-b';
+                    button.textContent = '+ Agregar al Carrito';
+                });
+                
+                document.querySelector('.version-info').style.background = '#f0fff0';
+                document.querySelector('.version-info').style.borderLeftColor = '#2ECC71';
+            } else {
+                currentVersion = 'A';
+                versionText.textContent = 'Ver Versión B';
+                currentVersionText.innerHTML = 'A (Control)';
+                
+                buttons.forEach(button => {
+                    button.className = 'add-button-a';
+                    button.textContent = 'AGREGAR';
+                });
+                
+                document.querySelector('.version-info').style.background = '#f0f8ff';
+                document.querySelector('.version-info').style.borderLeftColor = '#FF6B6B';
+            }
+            
+            totalViews++;
+        }
+
+        function trackClick(itemName) {
+            if (currentVersion === 'A') {
+                clicksA++;
+            } else {
+                clicksB++;
+            }
+            
+            // Mostrar feedback visual
+            showNotification(`${itemName} agregado al carrito! (Versión ${currentVersion})`);
+            
+            // Actualizar métricas
+            updateMetrics();
+        }
+
+        function updateMetrics() {
+            document.getElementById('clicksA').textContent = clicksA;
+            document.getElementById('clicksB').textContent = clicksB;
+            
+            const conversionA = totalViews > 0 ? ((clicksA / Math.max(1, Math.floor(totalViews/2))) * 100).toFixed(1) : '0';
+            const conversionB = totalViews > 0 ? ((clicksB / Math.max(1, Math.ceil(totalViews/2))) * 100).toFixed(1) : '0';
+            
+            document.getElementById('conversionA').textContent = conversionA + '%';
+            document.getElementById('conversionB').textContent = conversionB + '%';
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #2ECC71;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 2000;
+                font-weight: bold;
+                text-align: center;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+
+        function showMetrics() {
+            const panel = document.getElementById('metricsPanel');
+            panel.classList.add('show');
+        }
+
+        function closeMetrics() {
+            const panel = document.getElementById('metricsPanel');
+            panel.classList.remove('show');
+        }
+
+        // Simular algunas vistas iniciales
+        setTimeout(() => {
+            totalViews = 4;
+            updateMetrics();
+        }, 1000);
+
+        // Agregar interactividad a las categorías
+        document.querySelectorAll('.category').forEach(category => {
+            category.addEventListener('click', function() {
+                document.querySelectorAll('.category').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Agregar funcionalidad al search
+        document.querySelector('.search-bar input').addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+        });
+
+        document.querySelector('.search-bar input').addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
